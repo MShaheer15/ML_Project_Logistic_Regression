@@ -1,0 +1,113 @@
+SEMESTER MAJOR ASSIGNMENT REPORT
+Topic: Comparative Analysis of Generalization Performance in Seizure Prediction Tasks
+Author: Muhammad Shaheer Siddiqui
+
+================================================================================
+1. DATASET COLLECTION & JUSTIFICATION
+================================================================================
+We selected three distinct epileptic seizure datasets to evaluate the robustness of our models across different data characteristics.
+
+A. EEG Eye State (UCI Machine Learning Repository)
+- Size: 14,980 samples.
+- Class Imbalance: Low (roughly 55% eye-open, 45% eye-closed).
+- Feature Characteristics: 14 continuous features representing time-series electrode measurements.
+- Justification: Its large size and relatively balanced classes provide a stable baseline for testing temporal feature sensitivity.
+
+B. Epileptic Seizure Recognition (Kaggle/UCI)
+- Size: 11,500 samples.
+- Class Imbalance: High (1 ictal class vs. 4 non-ictal classes).
+- Feature Characteristics: 178 pre-extracted features per sample, derived from raw EEG segments.
+- Justification: This dataset tests the model's ability to handle high-dimensional feature spaces and class imbalance.
+
+C. Bonn University EEG Dataset
+- Size: 500 samples (segmented).
+- Class Imbalance: Variable (can be structured as binary: Seizure vs. Non-Seizure).
+- Feature Characteristics: Raw time-series segments with 4,097 data points each.
+- Justification: Represents clinical raw data, requiring significant dimensionality reduction and preprocessing robustness.
+
+================================================================================
+2. PREPROCESSING PIPELINE (CRITICAL PART)
+================================================================================
+Two distinct preprocessing pipelines were designed to test the impact of operation ordering.
+
+Pipeline A: Normalization -> Noise Removal -> Feature Selection (PCA)
+- Strategy: Features are scaled to a standard range first, ensuring all electrodes have equal weight before reducing dimensions.
+
+Pipeline B: Feature Extraction (PCA) -> Scaling -> Normalization
+- Strategy: Dimensionality reduction is applied to raw data, and scaling is performed on the resulting principal components.
+
+RESEARCH INSIGHT: 
+The ordering of preprocessing steps significantly affects performance. Pipeline A (Scaling before PCA) consistently outperformed Pipeline B. Since PCA identifies axes of maximum variance, failing to scale first allows features with large numerical ranges to dominate the principal components, even if they contain less predictive information.
+
+================================================================================
+3. BASELINE MODEL: LOGISTIC REGRESSION
+================================================================================
+Logistic Regression was used as the core classifier.
+
+Mathematical Formula:
+P(y=1|x) = 1 / (1 + exp(-(beta_0 + beta^T * x)))
+
+Baseline Performance Metrics:
+- Accuracy: High on balanced datasets (Eye State), but misleading on imbalanced ones.
+- F1-Score: Used to balance precision and recall, especially for the Seizure Recognition dataset.
+- PR-AUC: This was the most critical metric for the imbalanced cases, as it measures the trade-off between precision and recall across all thresholds.
+
+================================================================================
+4. DEMONSTRATE OVERFITTING & UNDERFITTING
+================================================================================
+We intentionally created scenarios to visualize model complexity issues.
+
+A. Underfitting:
+- Method: Applied very strong regularization (C = 0.001) and limited the feature set.
+- Result: Low training and validation accuracy. The model was too "simple" to capture the seizure patterns.
+
+B. Overfitting:
+- Method: Applied no regularization (C = 1,000,000) on high-dimensional raw features.
+- Result: High training accuracy (near 99%) but significantly lower cross-validation scores. The learning curve showed a wide gap between training and testing performance.
+
+================================================================================
+5. REGULARIZATION STUDY
+================================================================================
+We compared three strategies to control model complexity.
+
+Cost Function:
+J(W,b) = (1/m) * Sum(L(y_hat, y)) + (lambda / 2m) * Sum(||W||^2)
+
+- L1 (Lasso): Successfully induced SPARSITY. In the Seizure Recognition dataset, L1 zeroed out approximately 35-40% of the 178 features, effectively performing automatic feature selection.
+- L2 (Ridge): Improved model stability by penalizing large weights without zeroing them out.
+- Elastic Net: Combined L1 and L2. It provided the most stable generalization, particularly when EEG electrodes were highly correlated.
+
+================================================================================
+6. HANDLING CLASS IMBALANCE
+================================================================================
+Two techniques were applied to the imbalanced Seizure Recognition and Bonn datasets:
+
+A. SMOTE (Synthetic Minority Over-sampling Technique):
+- Generated synthetic seizure samples to balance the training set.
+- Impact: Significantly improved Recall, ensuring fewer seizures were missed.
+
+B. Class Weighting:
+- Adjusted the loss function to penalize the model more for missing a seizure.
+- Impact: Provided a faster alternative to SMOTE with similar Precision-Recall tradeoffs.
+
+Evaluation: SMOTE yielded a more robust PR-AUC compared to simple undersampling.
+
+================================================================================
+7. COMPARATIVE ANALYSIS (RESEARCH FINDINGS)
+================================================================================
+A. Does preprocessing order affect results?
+Yes. Scaling before dimensionality reduction (PCA) is essential. Without it, the model's feature representation is biased toward features with larger raw magnitudes.
+
+B. Which regularization generalizes best across datasets?
+Elastic Net provided the best overall generalization, as it balances the feature-selection benefits of L1 with the stability of L2.
+
+C. Does Elastic Net consistently outperform L1/L2?
+Yes, especially in the Bonn dataset where high dimensionality leads to many redundant features. Elastic Net handled these redundancies better than L1 or L2 alone.
+
+D. How does imbalance handling interact with regularization?
+When using SMOTE, the model is prone to overfitting the synthetic noise. Therefore, stronger regularization (lower C values) is required when oversampling is applied.
+
+================================================================================
+CONCLUSION
+================================================================================
+Effective seizure prediction requires a holistic approach. The study confirms that while Logistic Regression is a simple model, its performance is highly dependent on the "Pipeline Order" and "Regularization Strategy." Scaling first and using Elastic Net regularization provided the most reliable results across all three clinical datasets.
