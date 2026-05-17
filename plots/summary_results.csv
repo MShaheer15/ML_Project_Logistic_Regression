@@ -1,0 +1,19 @@
+Dataset,Pipeline,Regularizer,Accuracy,Macro F1,PR-AUC
+BEED,Pipeline A,L1 (Lasso),0.7394,0.4251,0.3627
+BEED,Pipeline A,L2 (Ridge),0.7394,0.4251,0.3335
+BEED,Pipeline A,Elastic Net,0.7394,0.4251,0.333
+BEED,Pipeline B,L1 (Lasso),0.745,0.4409,0.3225
+BEED,Pipeline B,L2 (Ridge),0.745,0.4409,0.3218
+BEED,Pipeline B,Elastic Net,0.745,0.4409,0.3222
+Epileptic Seizure,Pipeline A,L1 (Lasso),0.8769,0.5096,0.3508
+Epileptic Seizure,Pipeline A,L2 (Ridge),0.8764,0.506,0.353
+Epileptic Seizure,Pipeline A,Elastic Net,0.8764,0.506,0.3522
+Epileptic Seizure,Pipeline B,L1 (Lasso),0.9761,0.962,0.982
+Epileptic Seizure,Pipeline B,L2 (Ridge),0.9657,0.9446,0.969
+Epileptic Seizure,Pipeline B,Elastic Net,0.9683,0.9491,0.9723
+Bonn EEG,Pipeline A,L1 (Lasso),0.9529,0.7377,0.5229
+Bonn EEG,Pipeline A,L2 (Ridge),0.9529,0.7377,0.7049
+Bonn EEG,Pipeline A,Elastic Net,0.9529,0.7377,0.6596
+Bonn EEG,Pipeline B,L1 (Lasso),0.95,0.9134,0.9656
+Bonn EEG,Pipeline B,L2 (Ridge),0.93,0.873,0.9573
+Bonn EEG,Pipeline B,Elastic Net,0.94,0.8937,0.9646

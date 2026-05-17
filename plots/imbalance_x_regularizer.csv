@@ -1,0 +1,13 @@
+Strategy,Regularizer,Accuracy,Macro F1,PR-AUC
+Baseline,L1 (Lasso),0.9761,0.962,0.982
+Baseline,L2 (Ridge),0.9657,0.9446,0.969
+Baseline,Elastic Net,0.9683,0.9491,0.9723
+Class-weighted,L1 (Lasso),0.9661,0.949,0.9809
+Class-weighted,L2 (Ridge),0.9683,0.9518,0.966
+Class-weighted,Elastic Net,0.9691,0.9532,0.969
+SMOTE,L1 (Lasso),0.9696,0.9537,0.9822
+SMOTE,L2 (Ridge),0.9704,0.9549,0.9687
+SMOTE,Elastic Net,0.9704,0.955,0.9722
+Undersampling,L1 (Lasso),0.9674,0.951,0.9737
+Undersampling,L2 (Ridge),0.97,0.9544,0.9604
+Undersampling,Elastic Net,0.9683,0.952,0.9626
